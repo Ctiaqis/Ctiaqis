@@ -153,14 +153,14 @@ Currently, I'm sharpening my skills across the full development pipeline, from d
   <a href="https://github.com/Ctiaqis">
     <img
       height="150"
-      src="https://github-readme-stats.vercel.app/api?username=Ctiaqis&show_icons=true&hide_title=true&hide_border=true&rank_icon=github&theme=transparent&icon_color=D4769A&ring_color=D4769A&text_color=9e9e9e"
+      src="https://raw.githubusercontent.com/Ctiaqis/Ctiaqis/output/github-stats.svg"
       alt="Damia's GitHub stats"
     />
   </a>
   <a href="https://github.com/Ctiaqis">
     <img
       height="150"
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ctiaqis&layout=compact&hide_title=true&hide_border=true&langs_count=6&theme=transparent&text_color=9e9e9e"
+      src="https://raw.githubusercontent.com/Ctiaqis/Ctiaqis/output/top-langs.svg"
       alt="Damia's top programming languages"
     />
   </a>

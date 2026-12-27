@@ -1,4 +1,4 @@
-name: Generate Pac-Man Contribution Graph
+name: Generate Profile Stats & Pac-Man
 
 on:
   schedule:
@@ -7,7 +7,6 @@ on:
   push:
     branches:
       - main
-      - feat/ui-revision
 
 permissions:
   contents: write
@@ -18,6 +17,22 @@ jobs:
     timeout-minutes: 15
 
     steps:
+      - name: Generate GitHub Stats Card
+        uses: stats-organization/github-readme-stats-action@main
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_title=true&hide_border=true&rank_icon=github&theme=transparent&icon_color=D4769A&ring_color=D4769A&text_color=9e9e9e
+          path: dist/github-stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate Top Languages Card
+        uses: stats-organization/github-readme-stats-action@main
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&hide_title=true&hide_border=true&langs_count=6&theme=transparent&text_color=9e9e9e
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate Pac-Man Contribution Graph
         uses: abozanona/pacman-contribution-graph@main
         with:
@@ -25,7 +40,7 @@ jobs:
           games: "pacman"
           hide_month_labels: "false"
 
-      - name: Push generated graph to output branch
+      - name: Push generated SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
